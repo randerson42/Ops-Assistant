@@ -1,0 +1,230 @@
+/* LightWork Ops Agent — Custom Styles */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.nav-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280;
+    transition: all 0.15s;
+}
+
+.nav-btn:hover {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+.nav-btn.active {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.btn-primary {
+    background: #4f46e5;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.15s;
+}
+
+.btn-primary:hover {
+    background: #4338ca;
+}
+
+.btn-primary:disabled {
+    background: #a5b4fc;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: white;
+    color: #374151;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid #d1d5db;
+    transition: all 0.15s;
+}
+
+.btn-secondary:hover {
+    background: #f9fafb;
+}
+
+.btn-danger {
+    color: #dc2626;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    transition: all 0.15s;
+}
+
+.btn-danger:hover {
+    background: #fef2f2;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.input-field:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Team cards */
+.team-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.team-card:hover {
+    border-color: #4f46e5;
+    box-shadow: 0 1px 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-on_track {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.status-at_risk {
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.status-missed {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.status-completed {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+/* Status dots */
+.status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-on_track { background: #10b981; }
+.dot-at_risk { background: #f59e0b; }
+.dot-missed { background: #ef4444; }
+.dot-completed { background: #22c55e; }
+
+/* Commitment row */
+.commitment-row {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.commitment-row:hover {
+    border-color: #c7d2fe;
+    background: #fafbff;
+}
+
+/* Update timeline */
+.update-item {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    position: relative;
+}
+
+.update-item::before {
+    content: '';
+    position: absolute;
+    left: -1.25rem;
+    top: 1.25rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: #d1d5db;
+    border-radius: 50%;
+}
+
+/* Summary markdown rendering */
+#summary-content h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+#summary-content h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem; }
+#summary-content h3 { font-size: 1.1rem; font-weight: 600; margin-top: 1rem; margin-bottom: 0.5rem; }
+#summary-content ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+#summary-content li { margin-bottom: 0.25rem; }
+#summary-content p { margin-bottom: 0.5rem; }
+#summary-content strong { font-weight: 600; }
+#summary-content hr { margin: 1rem 0; border-color: #e5e7eb; }
+
+/* Stat pills in team cards */
+.stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+}
+
+/* Loading spinner */
+.spinner {
+    border: 2px solid #e5e7eb;
+    border-top: 2px solid #4f46e5;
+    border-radius: 50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #9ca3af;
+}
+
+.empty-state svg {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 1rem;
+}

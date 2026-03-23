@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LightWork Ops Agent</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Nav -->
+    <nav class="bg-white border-b border-gray-200 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">L</span>
+                </div>
+                <h1 class="text-xl font-semibold text-gray-900">LightWork Ops</h1>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="navigate('dashboard')" class="nav-btn active" data-nav="dashboard">Dashboard</button>
+                <button onclick="navigate('summary')" class="nav-btn" data-nav="summary">Weekly Summary</button>
+                <button onclick="navigate('email')" class="nav-btn" data-nav="email">Email Simulation</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Alerts banner -->
+    <div id="alerts-banner" class="hidden max-w-7xl mx-auto mt-4 px-6">
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+            <div class="flex items-center gap-2 mb-2">
+                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                </svg>
+                <span class="font-medium text-amber-800">Attention Needed</span>
+            </div>
+            <div id="alerts-list" class="text-sm text-amber-700 space-y-1"></div>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <main class="max-w-7xl mx-auto px-6 py-6">
+        <!-- Dashboard view -->
+        <div id="view-dashboard">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Team Dashboard</h2>
+                <button onclick="showModal('add-team')" class="btn-primary">+ Add Team</button>
+            </div>
+            <div id="teams-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
+
+            <!-- Team detail (shown when a team is selected) -->
+            <div id="team-detail" class="hidden">
+                <div class="flex items-center gap-3 mb-4">
+                    <button onclick="closeTeamDetail()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <h3 id="team-detail-name" class="text-xl font-bold text-gray-900"></h3>
+                    <button onclick="showModal('add-commitment')" class="btn-primary ml-auto text-sm">+ Add Commitment</button>
+                </div>
+                <div id="commitments-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Commitment detail -->
+            <div id="commitment-detail" class="hidden">
+                <div class="flex items-center gap-3 mb-4">
+                    <button onclick="backToTeam()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <h3 id="commitment-detail-title" class="text-xl font-bold text-gray-900"></h3>
+                </div>
+                <div id="commitment-info" class="bg-white rounded-lg border p-6 mb-4"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-semibold text-gray-700">Updates</h4>
+                    <button onclick="showModal('add-update')" class="btn-secondary text-sm">+ Log Update</button>
+                </div>
+                <div id="updates-timeline" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <!-- Summary view -->
+        <div id="view-summary" class="hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Weekly Summary</h2>
+                <button onclick="generateSummary()" class="btn-primary" id="btn-generate-summary">Generate Summary</button>
+            </div>
+            <div id="summary-content" class="bg-white rounded-lg border p-6">
+                <p class="text-gray-500">Click "Generate Summary" to create an AI-powered weekly operations report.</p>
+            </div>
+        </div>
+
+        <!-- Email simulation view -->
+        <div id="view-email" class="hidden">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Email Simulation</h2>
+            <p class="text-gray-600 mb-4">Simulate an inbound email from a team member. The AI agent will parse the email and match it to the relevant commitment.</p>
+            <div class="bg-white rounded-lg border p-6 max-w-2xl">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">From</label>
+                        <input type="email" id="email-from" placeholder="alice@lightwork.ai" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                        <input type="text" id="email-subject" placeholder="Update on API integration" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Body</label>
+                        <textarea id="email-body" rows="6" placeholder="Hi, just wanted to let you know that the API integration is on track. We finished the auth module yesterday and are now working on the data sync endpoints. Should be done by end of week." class="input-field"></textarea>
+                    </div>
+                    <button onclick="sendSimulatedEmail()" class="btn-primary" id="btn-send-email">Send Email</button>
+                </div>
+                <div id="email-result" class="hidden mt-6 p-4 rounded-lg"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <!-- Add Team -->
+        <div id="modal-add-team" class="hidden bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <h3 class="text-lg font-semibold mb-4">Add Team</h3>
+            <input type="text" id="team-name-input" placeholder="e.g. Engineering" class="input-field mb-4">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal()" class="btn-secondary">Cancel</button>
+                <button onclick="addTeam()" class="btn-primary">Add Team</button>
+            </div>
+        </div>
+
+        <!-- Add Commitment -->
+        <div id="modal-add-commitment" class="hidden bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <h3 class="text-lg font-semibold mb-4">Add Commitment</h3>
+            <div class="space-y-3">
+                <input type="text" id="commitment-title-input" placeholder="Title" class="input-field">
+                <textarea id="commitment-desc-input" placeholder="Description (optional)" rows="2" class="input-field"></textarea>
+                <input type="text" id="commitment-owner-input" placeholder="Owner (optional)" class="input-field">
+                <input type="date" id="commitment-deadline-input" class="input-field">
+            </div>
+            <div class="flex justify-end gap-2 mt-4">
+                <button onclick="closeModal()" class="btn-secondary">Cancel</button>
+                <button onclick="addCommitment()" class="btn-primary">Add</button>
+            </div>
+        </div>
+
+        <!-- Add Update -->
+        <div id="modal-add-update" class="hidden bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <h3 class="text-lg font-semibold mb-4">Log Update</h3>
+            <textarea id="update-content-input" placeholder="What's the latest?" rows="4" class="input-field mb-3"></textarea>
+            <input type="text" id="update-author-input" placeholder="Your name (optional)" class="input-field mb-4">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal()" class="btn-secondary">Cancel</button>
+                <button onclick="addUpdate()" class="btn-primary">Log Update</button>
+            </div>
+        </div>
+
+        <!-- Edit Commitment Status -->
+        <div id="modal-edit-status" class="hidden bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <h3 class="text-lg font-semibold mb-4">Update Status</h3>
+            <select id="status-select" class="input-field mb-4">
+                <option value="on_track">On Track</option>
+                <option value="at_risk">At Risk</option>
+                <option value="completed">Completed</option>
+            </select>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal()" class="btn-secondary">Cancel</button>
+                <button onclick="updateStatus()" class="btn-primary">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
